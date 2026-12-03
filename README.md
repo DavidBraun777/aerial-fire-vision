@@ -18,10 +18,12 @@ The combined notebook has one import section, shared archive inventory and local
 ### Run the combined notebook
 
 1. Open it in Colab with a GPU runtime, or use a local Python environment with the listed dependencies. Install missing packages before running the imports; Colab may need `%pip install open_clip_torch`.
-2. Set `DATA_DIR` to the project folder containing `Training.zip` and `Test.zip`. The default is `/content/drive/MyDrive/Vision AI Project`. `Images.zip` and `Masks.zip` are optional for the separate segmentation preview.
+2. Set `DATA_DIR` to the project folder containing `Training.zip` and `Test.zip`. The default is `/content/drive/MyDrive/Vision AI Project`. The source folder only needs read access. `OUTPUT_ROOT` defaults separately to `/content/drive/MyDrive/Aerial_Fire_Vision_Results`, a folder in your own My Drive. `Images.zip` and `Masks.zip` are optional for the separate segmentation preview.
 3. Select `RUN_RESNET`, `RUN_CLIP`, and `RUN_AE`. All three default to enabled. Set them to `False` for a shared-data-only run. `RUN_RESNET_TEST` and `RUN_SEGMENTATION_PREVIEW` default to `False`.
 4. Run the shared cells once and then the enabled model sections in order. Each has its own preprocessing and settings. The notebook checks dependencies before staging data or training.
-5. Review the new run directory under `combined_results/`. It contains the shared manifest, archive identity, model artifacts, per-image predictions, metrics, and configuration. Large outputs stay outside GitHub.
+5. Review the new run directory under `My Drive/Aerial_Fire_Vision_Results/`. It contains the shared manifest, archive identity, model artifacts, per-image predictions, metrics, and configuration. Large outputs stay outside GitHub.
+
+If Drive reports a read-only filesystem, change `OUTPUT_ROOT` to a folder you can write to in your own My Drive and rerun the configuration and shared staging cells. The notebook tests output creation before staging the archives. `Path('/content/aerial_fire_vision_results')` is a temporary local alternative; download those results before the Colab runtime ends. `FLAME_OUTPUT_DIR` can override the default output path.
 
 ### Protocols that remain separate
 
