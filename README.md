@@ -2,6 +2,39 @@
 
 **University of St. Thomas · SEIS 766 — Vision AI · Fall 2026 · The Visionaries**
 
+## Combined team notebook
+
+Open [aerial_fire_vision_combined.ipynb](notebooks/aerial_fire_vision_combined.ipynb), or [run this integration branch in Colab](https://colab.research.google.com/github/DavidBraun777/aerial-fire-vision/blob/integration/combined-team-notebook/notebooks/aerial_fire_vision_combined.ipynb).
+
+The combined notebook has one import section, shared archive inventory and local staging, a common classification manifest, and separate contributor sections. Its code cells contain no comments. All saved execution outputs are cleared.
+
+| Contributor | Included work |
+|---|---|
+| Thomas Hayes | Project scope, current charter/WBS/presentation, with shared comparison exports added for reporting |
+| David Braun | ResNet-50 frozen-backbone baseline, validation metrics, threshold analysis, and optional official test evaluation |
+| Sinchana Bettadapura | CLIP zero-shot prompts and ensemble, few-shot probes, lake/non-lake experiments, and optional legacy all-training probe |
+| Brahmee Adhikari | Normal-only convolutional autoencoder, optional continued training, and reconstruction diagnostics by filename source |
+
+### Run the combined notebook
+
+1. Open it in Colab with a GPU runtime, or use a local Python environment with the listed dependencies. Install missing packages before running the imports; Colab may need `%pip install open_clip_torch`.
+2. Set `DATA_DIR` to the project folder containing `Training.zip` and `Test.zip`. The default is `/content/drive/MyDrive/Vision AI Project`. The source folder only needs read access. `OUTPUT_ROOT` defaults separately to `/content/drive/MyDrive/Aerial_Fire_Vision_Results`, a folder in your own My Drive. `Images.zip` and `Masks.zip` are optional for the separate segmentation preview.
+3. Select `RUN_RESNET`, `RUN_CLIP`, and `RUN_AE`. All three default to enabled. Set them to `False` for a shared-data-only run. `RUN_RESNET_TEST` and `RUN_SEGMENTATION_PREVIEW` default to `False`.
+4. Run the shared cells once and then the enabled model sections in order. Each has its own preprocessing and settings. The notebook checks dependencies before staging data or training.
+5. Review the new run directory under `My Drive/Aerial_Fire_Vision_Results/`. It contains the shared manifest, archive identity, model artifacts, per-image predictions, metrics, and configuration. Large outputs stay outside GitHub.
+
+If Drive reports a read-only filesystem, change `OUTPUT_ROOT` to a folder you can write to in your own My Drive and rerun the configuration and shared staging cells. The notebook tests output creation before staging the archives. `Path('/content/aerial_fire_vision_results')` is a temporary local alternative; download those results before the Colab runtime ends. `FLAME_OUTPUT_DIR` can override the default output path.
+
+### Protocols that remain separate
+
+The shared `train_df` and `val_df` preserve David's class-specific numeric-frame boundary and 100-frame gap. These filenames do not establish verified independence by source video. The autoencoder uses only their `No_Fire` rows; its original external `splits.csv` was not committed, so this is a new shared-manifest run, not a reproduction of its historical split.
+
+CLIP retains its original pools drawn from the **full** published Training archive, including rows used for ResNet validation. Its lake/non-lake categories are inferred from filenames. The original CLIP prompts were revised after inspecting official Test results, so its test comparisons remain exploratory. Compare methods only with matching evaluation sample IDs and clearly stated label budgets.
+
+Brahmee's committed model is a conventional autoencoder, although the project plan calls for a VAE. It has no latent sampling, KL loss, calibrated fire threshold, or classification F1 evaluation. The combined notebook preserves its reconstruction work and does not invent those missing results.
+
+The source branch commit IDs and notebook links are recorded in the combined notebook. The latest project documents are the [charter](docs/Wildfire_Detection_Project_Charter-V1.docx), [WBS V2](docs/Aerial_Fire_Vision_Work_Breakdown_Structure-V2.docx), and [presentation draft](docs/WILDFIRE%20DETECTION%20FROM%20DRONE%20IMAGERY-V1.pptx). The older planning sections below predate this integration; the current WBS assigns all three model workstreams. No Tom Moore model notebook or video-inference code was present in the reviewed branches.
+
 ## Project overview
 
 `aerial-fire-vision` is our group's research project investigating **visible-fire recognition in aerial imagery under limited task-specific labeling**. Our central question is:
@@ -12,7 +45,7 @@ The proposed comparison uses a supervised convolutional neural network (CNN) as 
 
 **Study scope and provenance.** Our team did **not** conduct drone flights or collect original imagery. We are working with the existing [FLAME dataset](https://doi.org/10.21227/qad6-r683), whose original researchers collected RGB and thermal footage using UAV-mounted cameras during a prescribed pile burn in an Arizona pine forest. Here, *drone imagery* describes the **source of the dataset**, not our team's activities. FLAME can support a controlled research comparison, but results on a single prescribed-burn setting should not be represented as validation of real-time wildfire surveillance or deployment.
 
-**Implementation status.** The shared repository currently contains documentation and a minimal Google Colab starter notebook. It does not yet contain a trained fire detector, validated end-to-end dataset pipeline, or team benchmark results. Proposed architectures and experiments below are plans, not completed work.
+**Implementation status.** This integration branch contains the combined team notebook and original project-management assets. Contributor model implementations are incorporated, and the malformed shared starter has been restored from the valid project-management version. The combined notebook has not been trained on the full FLAME archives in the integration environment; historical branch results are not new combined-run results. Proposed extensions below remain plans.
 
 ## Team quick start — November 2026
 
@@ -32,7 +65,10 @@ The shared repository is intentionally small while the team agrees on methods an
 aerial-fire-vision/
 ├── .gitignore
 ├── README.md
+├── docs/
+├── project-management/
 └── notebooks/
+    ├── aerial_fire_vision_combined.ipynb
     └── starter.ipynb
 ```
 
