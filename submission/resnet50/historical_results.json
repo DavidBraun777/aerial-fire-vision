@@ -151,7 +151,7 @@
     "representation": "Curated JSON copy; personal asset paths have been omitted. Metric values and numerical protocol fields are preserved.",
     "original_protocol_created_utc": "2026-12-07T00:14:16.524217+00:00",
     "fresh_inference_performed_for_handoff": false,
-    "verification": "Confusion-count arithmetic checked. ROC-AUC and average precision retained from the historical record, not independently recomputed here.",
-    "original_assets": "The contribution owner supplies checkpoint, saved manifest and original per-image exports separately."
+    "verification": "Original files were supplied after the initial document-viewer recovery. The checkpoint SHA-256 matches this record. Recomputed validation/test metrics from the original per-image CSVs match all recorded values exactly, including ROC-AUC and average precision; maximum metric difference is zero. Validation cutoff selection matches exactly and both test prediction columns have zero mismatches. All 13 manifest columns and row order match between the validation CSV and saved validation manifest. No new image inference or raw-image archive hashing was performed.",
+    "original_assets": "The original checkpoint, saved split manifest and final results archive were subsequently supplied and audited; large assets remain separate from this public folder. The saved manifest contains 39,175 training/validation rows and omits the 200 excluded boundary frames."
   }
 }

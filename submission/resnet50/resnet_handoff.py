@@ -269,7 +269,7 @@ def evaluate(checkpoint, data_dir, output_root, *, expected_sha256=EXPECTED_CHEC
         raise ValueError("The numeric-frame split differs from the checkpoint experiment; do not substitute a different split.")
     torch, model, saved, device_obj, transform, runtime = _load_model(checkpoint, device)
     validation = manifest.loc[manifest["subset"].eq("validation")].reset_index(drop=True)
-    test = manifest.loc[manifest["subset"].eq("test")].sort_values("member", kind="stable").reset_index(drop=True)
+    test = manifest.loc[manifest["subset"].eq("test")].sort_values(["label", "frame_id", "member"], kind="stable").reset_index(drop=True)
     validation_scores = _predict(torch, model, device_obj, transform, validation, archives, batch_size, num_workers)
     _checked_scores(validation["label"], validation_scores)
     verification_accuracy = float(((validation_scores > 0.5) == validation["label"].to_numpy()).mean())
@@ -298,7 +298,7 @@ def evaluate(checkpoint, data_dir, output_root, *, expected_sha256=EXPECTED_CHEC
                 "diagnostic_threshold_delta_from_recorded": diagnostic_threshold - selected_threshold,
                 "diagnostic_threshold_used_for_test": False,
                 "threshold_objective": "Historical minimum validation false-positive rate subject to fire recall >= 0.99.",
-                "primary_operating_point": "baseline", "test_order": "lexicographic archive member",
+                "primary_operating_point": "baseline", "test_order": "label, numeric frame_id, member (matches original test_predictions.csv)",
                 "decision_rule": "fire_score >= threshold", "checkpoint_verification_rule": "fire_score > 0.5 (argmax-compatible)",
                 "validation_ties_at_0_5": int((validation_scores == 0.5).sum()), "test_used_for_selection": False}
     manifest.to_csv(output / "manifest.csv", index=False)

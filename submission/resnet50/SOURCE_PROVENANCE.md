@@ -11,7 +11,7 @@ The repository's [training notebook](../../notebooks/ResNet.ipynb) remains avail
 
 ## Historical evaluation record
 
-The original evaluation JSON was recovered from the contributor's existing private results. It records an evaluation created at **2026-12-07T00:14:16.524217+00:00**, including training configuration, checkpoint identity, archive identities, validation-reproduction measurements, exact decision thresholds, and validation/test metrics.
+The original evaluation JSON was initially recovered as text from the contributor's private document viewer. The actual checkpoint, saved split manifest, and original results archive were supplied later and audited. The record describes an evaluation created at **2026-12-07T00:14:16.524217+00:00**, including training configuration, checkpoint identity, archive identities, validation-reproduction measurements, exact decision thresholds, and validation/test metrics.
 
 [historical_results.json](historical_results.json) is a **curated public copy**, not a byte-for-byte copy of that private original. Personal paths and storage locations were removed, and a provenance note identifies the curation. Numerical results and asset hashes come from the recovered record. [historical_metrics.csv](historical_metrics.csv) and [RESULTS.md](RESULTS.md) are derived representations, not additional experiments.
 
@@ -27,6 +27,8 @@ The historical cutoff is **0.9478174448013306**. The presentation's `0.947817` i
 
 Checkpoint weights, original dataset archives, saved sample manifest, per-image probability exports, and original slide assets remain separate from this public folder. David's private handoff identifies their locations and access arrangements. The source dataset is [FLAME on IEEE DataPort](https://doi.org/10.21227/qad6-r683).
 
-Only the original results JSON content was recovered into the handoff during assembly. The model weights and per-image CSVs were not downloaded or independently verified here. Their historical identity and validation checks are statements in the recovered record. They should not be confused with verification performed by this handoff's authoring environment.
+The subsequently supplied checkpoint file matched its recorded SHA-256. Recomputing validation and test metrics from the original per-image CSVs reproduced all recorded values exactly, including ROC-AUC and average precision. The saved validation scores selected the exact historical cutoff, and the saved test prediction columns had no mismatches.
 
-The new evaluator requires matching checkpoint and archive hashes before inference and exports a new manifest and run metadata. Reconstructing the source split is documented; equivalence to the externally stored saved manifest has not been independently established here. [VERIFICATION.md](VERIFICATION.md) describes the software checks actually completed.
+The validation CSV's 13 manifest columns and row order matched the validation rows in the original saved manifest. That manifest contains 39,175 training/validation rows; the 200 excluded boundary frames are absent. The test CSV orders records by class label, numeric frame number, then member path; the evaluator preserves this order.
+
+These checks verify existing files and recorded predictions. No new image inference or retraining was performed, and the original image archives were not rehashed here. The evaluator requires matching checkpoint/archive hashes before a new inference run and exports its own manifest and metadata. [VERIFICATION.md](VERIFICATION.md) gives the completed verification scope.

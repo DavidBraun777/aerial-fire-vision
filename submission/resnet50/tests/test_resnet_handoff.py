@@ -200,10 +200,14 @@ class EvaluationGatesTests(unittest.TestCase):
             events.append(partition)
             if partition == "test":
                 self.assertEqual(events, ["validation", "select_validation_threshold", "test"])
-                self.assertEqual(rows["member"].tolist(), sorted(rows["member"].tolist()))
+                expected_order = rows.sort_values(["label", "frame_id", "member"], kind="stable")["sample_id"].tolist()
+                self.assertEqual(rows["sample_id"].tolist(), expected_order)
+                self.assertEqual(rows.iloc[0]["label"], 0)
+                self.assertEqual(rows.iloc[2]["frame_id"], 2)  # Numeric frame2 precedes frame10.
                 metadata_path = next((self.root / "out").glob("*/run_metadata.json"))
                 metadata = json.loads(metadata_path.read_text())
                 self.assertEqual(metadata["threshold_selection_partition"], "historical_validation")
+                self.assertEqual(metadata["test_order"], "label, numeric frame_id, member (matches original test_predictions.csv)")
                 self.assertEqual(metadata["selected_threshold"], 0.9478174448013306)
                 self.assertEqual(metadata["diagnostic_validation_threshold"], 0.870000123456)
             scores = np.where(rows["label"].to_numpy() == 1, 0.870000123456, 0.2)

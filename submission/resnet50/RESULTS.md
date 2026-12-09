@@ -25,6 +25,8 @@ Validation was used for checkpoint and threshold selection. Its scores describe 
 
 ## Verification scope
 
-Confusion-count totals and arithmetic for accuracy, precision, recall, F1, and false-positive rate were checked for all five rows in `historical_metrics.csv`. ROC-AUC and average precision were retained from the original record because the original per-image CSV bytes were not imported into this workspace. The recovered record documents historical validation reproduction; that procedure was not repeated here.
+The original per-image CSVs were supplied after the initial document-viewer recovery. Recomputed validation/test metrics, including ROC-AUC and average precision, exactly match the recorded values, with zero metric difference. The saved validation probabilities reproduce the exact cutoff, and both saved test prediction columns match with zero mismatches. Confusion-count arithmetic was also checked for all five rows in `historical_metrics.csv`.
+
+The supplied checkpoint hash matches the record, and the validation CSV's manifest fields and order match the original saved split manifest. These checks audit existing files and predictions; no new image inference was run, the historical checkpoint-to-score validation experiment was not repeated, and the original image archives were not rehashed here.
 
 See `SOURCE_PROVENANCE.md` for original assets, immutable code references, and the distinction between historical model evidence and current software tests.
