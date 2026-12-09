@@ -1,0 +1,157 @@
+{
+  "protocol": {
+    "created_utc": "2026-12-07T00:14:16.524217+00:00",
+    "checkpoint_sha256": "c579ce0706c04955f283a8acdec31ab9f05e9e09dd037813cdd0d3e4a606ee14",
+    "checkpoint_epoch": 1,
+    "configuration": {
+      "image_size": 224,
+      "batch_size": 64,
+      "epochs": 5,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "target_fire_recall": 0.99,
+      "export_zip": true,
+      "seed": 42,
+      "class_to_idx": {
+        "No_Fire": 0,
+        "Fire": 1
+      },
+      "weights": "ResNet50_Weights.IMAGENET1K_V2",
+      "torch_version": "2.14.1+cu130",
+      "torchvision_version": "0.29.1+cu130",
+      "device": "cuda",
+      "train_images": 31299,
+      "validation_images": 7876,
+      "checkpoint_selection": "best validation accuracy"
+    },
+    "archive_sha256": {
+      "Training": "0846b62d86a3b071ebbf60190853790756c3e6ea2ce82565f727c82fdb046c59",
+      "Test": "5201a0c7a2f97d57b785df153f536541168cf06f63793ce7bc4f6cf0d4a29992"
+    },
+    "class_to_idx": {
+      "No_Fire": 0,
+      "Fire": 1
+    },
+    "training_images": 31299,
+    "validation_images": 7876,
+    "test_images": 8617,
+    "validation_source": "Fresh inference from the saved checkpoint and exact saved validation manifest",
+    "validation_reproduction": {
+      "saved_accuracy": 0.8462417470797359,
+      "fresh_accuracy": 0.8461147790756729,
+      "accuracy_absolute_delta": 0.00012696800406297726,
+      "mean_absolute_score_delta": 4.0237412416920365e-05,
+      "max_absolute_score_delta": 0.0014399886131286621,
+      "score_close_fraction": 1,
+      "atol": 0.005,
+      "rtol": 0.01,
+      "required_close_fraction": 0.999,
+      "max_allowed_score_delta": 0.03,
+      "max_allowed_accuracy_delta": 0.002
+    },
+    "thresholds": {
+      "default": 0.5,
+      "validation_selected": 0.9478174448013306
+    },
+    "threshold_rule": "Minimum fresh-validation false-positive rate subject to recall >= 0.99; fixed before test inference",
+    "primary_operating_point": "default",
+    "decision_rule": "Fire when softmax Fire score >= cutoff",
+    "preprocessing": "Compose(\n    Resize(size=(224, 224), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+    "precision": "CUDA autocast float16, float32 softmax",
+    "torch_version": "2.14.1+cu130",
+    "torchvision_version": "0.29.1+cu130",
+    "hardware": "Tesla T4"
+  },
+  "test": [
+    {
+      "condition": "default",
+      "threshold": 0.5,
+      "images": 8617,
+      "accuracy": 0.6576534756875942,
+      "precision": 0.6398158803222095,
+      "recall": 0.974109402374927,
+      "f1": 0.7723414107115295,
+      "roc_auc": 0.8098301929432403,
+      "average_precision": 0.8759672606355968,
+      "false_positive_rate": 0.8094827586206896,
+      "tn": 663,
+      "fp": 2817,
+      "fn": 133,
+      "tp": 5004
+    },
+    {
+      "condition": "validation_selected",
+      "threshold": 0.9478174448013306,
+      "images": 8617,
+      "accuracy": 0.7243820355111988,
+      "precision": 0.816743119266055,
+      "recall": 0.6932061514502628,
+      "f1": 0.7499210276929557,
+      "roc_auc": 0.8098301929432403,
+      "average_precision": 0.8759672606355968,
+      "false_positive_rate": 0.2295977011494253,
+      "tn": 2681,
+      "fp": 799,
+      "fn": 1576,
+      "tp": 3561
+    }
+  ],
+  "validation": [
+    {
+      "condition": "default",
+      "threshold": 0.5,
+      "images": 7876,
+      "accuracy": 0.8461147790756729,
+      "precision": 0.805019305019305,
+      "recall": 1,
+      "f1": 0.8919786096256684,
+      "roc_auc": 0.9497097656136928,
+      "average_precision": 0.9579049862401515,
+      "false_positive_rate": 0.4220055710306407,
+      "tn": 1660,
+      "fp": 1212,
+      "fn": 0,
+      "tp": 5004
+    },
+    {
+      "condition": "validation_selected",
+      "threshold": 0.9478174448013306,
+      "images": 7876,
+      "accuracy": 0.9146775012696801,
+      "precision": 0.8883112226604518,
+      "recall": 0.9902078337330136,
+      "f1": 0.9364959364959365,
+      "roc_auc": 0.9497097656136928,
+      "average_precision": 0.9579049862401515,
+      "false_positive_rate": 0.21692200557103064,
+      "tn": 2249,
+      "fp": 623,
+      "fn": 49,
+      "tp": 4955
+    }
+  ],
+  "always_fire_baseline": {
+    "condition": "always_predict_Fire",
+    "threshold": null,
+    "images": 8617,
+    "accuracy": 0.5961471509806197,
+    "precision": 0.5961471509806197,
+    "recall": 1,
+    "f1": 0.7469826959429984,
+    "roc_auc": 0.5,
+    "average_precision": 0.5961471509806197,
+    "false_positive_rate": 1,
+    "tn": 0,
+    "fp": 3480,
+    "fn": 0,
+    "tp": 5137
+  },
+  "_provenance": {
+    "source": "Content recovered from the original final test_results.json displayed in the project owner's Drive document viewer.",
+    "representation": "Curated JSON copy; personal asset paths have been omitted. Metric values and numerical protocol fields are preserved.",
+    "original_protocol_created_utc": "2026-12-07T00:14:16.524217+00:00",
+    "fresh_inference_performed_for_handoff": false,
+    "verification": "Confusion-count arithmetic checked. ROC-AUC and average precision retained from the historical record, not independently recomputed here.",
+    "original_assets": "The contribution owner supplies checkpoint, saved manifest and original per-image exports separately."
+  }
+}
