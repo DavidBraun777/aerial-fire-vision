@@ -1,0 +1,10 @@
+# Dependency names for the optional evaluator; this is not a locked environment.
+# Use a compatible torch/torchvision pair appropriate for the selected device.
+# Do not upgrade an already working Colab environment just to package results.
+# Historical versions and precision are recorded in historical_results.json.
+numpy
+pandas
+Pillow
+scikit-learn
+torch
+torchvision

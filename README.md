@@ -12,7 +12,7 @@ The proposed comparison uses a supervised convolutional neural network (CNN) as 
 
 **Study scope and provenance.** Our team did **not** conduct drone flights or collect original imagery. We are working with the existing [FLAME dataset](https://doi.org/10.21227/qad6-r683), whose original researchers collected RGB and thermal footage using UAV-mounted cameras during a prescribed pile burn in an Arizona pine forest. Here, *drone imagery* describes the **source of the dataset**, not our team's activities. FLAME can support a controlled research comparison, but results on a single prescribed-burn setting should not be represented as validation of real-time wildfire surveillance or deployment.
 
-**Implementation status.** The shared repository currently contains documentation and a minimal Google Colab starter notebook. It does not yet contain a trained fire detector, validated end-to-end dataset pipeline, or team benchmark results. Proposed architectures and experiments below are plans, not completed work.
+**ResNet contribution — December 2026.** David's [final ResNet-50 handoff](submission/resnet50/README.md) contains historical test results, a model card, source provenance, and a standalone checkpoint-evaluation notebook. The handoff distinguishes historical model measurements from its synthetic software checks; assembling it did not execute a new model run. The roadmap and prototype-status sections below preserve earlier project planning. Consult the other contribution branches for their current implementations.
 
 ## Team quick start — November 2026
 
