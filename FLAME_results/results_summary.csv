@@ -1,0 +1,12 @@
+method,setup,accuracy,f1,auc
+baseline,always predict Fire,0.596,0.747,0.5
+zero-shot,flames_only,0.669,0.702,0.738
+zero-shot,ensemble (4 + 4 prompts),0.694,0.736,0.756
+few-shot (snowy No_Fire),k=1,0.429,0.203,0.55
+few-shot (snowy No_Fire),k=2,0.586,0.619,0.653
+few-shot (snowy No_Fire),k=5,0.581,0.563,0.704
+few-shot (snowy No_Fire),k=10,0.61,0.583,0.752
+few-shot (snowy No_Fire),k=25,0.603,0.547,0.793
+few-shot (snowy No_Fire),k=50,0.625,0.601,0.76
+few-shot (snowy No_Fire),k=100,0.639,0.623,0.766
+linear probe,"full pool, snowy No_Fire",0.657,0.652,0.794

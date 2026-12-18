@@ -1,0 +1,19 @@
+method,cutoff,threshold,test_pred_fire_rate,accuracy,f1,auc
+zero-shot ensemble,default 0.50,0.5,0.566,0.694,0.736,0.756
+zero-shot ensemble,tuned on validation,0.128,0.891,0.644,0.76,0.756
+few-shot k=1,default 0.50,0.5,0.133,0.429,0.203,0.55
+few-shot k=1,tuned on validation,0.496,0.289,0.48,0.355,0.55
+few-shot k=2,default 0.50,0.5,0.533,0.586,0.619,0.653
+few-shot k=2,tuned on validation,0.497,0.761,0.628,0.718,0.653
+few-shot k=5,default 0.50,0.5,0.537,0.581,0.563,0.704
+few-shot k=5,tuned on validation,0.498,0.539,0.584,0.568,0.704
+few-shot k=10,default 0.50,0.5,0.359,0.61,0.583,0.752
+few-shot k=10,tuned on validation,0.496,0.448,0.63,0.616,0.752
+few-shot k=25,default 0.50,0.5,0.332,0.603,0.547,0.793
+few-shot k=25,tuned on validation,0.515,0.225,0.52,0.39,0.793
+few-shot k=50,default 0.50,0.5,0.348,0.625,0.601,0.76
+few-shot k=50,tuned on validation,0.518,0.262,0.564,0.481,0.76
+few-shot k=100,default 0.50,0.5,0.363,0.639,0.623,0.766
+few-shot k=100,tuned on validation,0.52,0.302,0.601,0.553,0.766
+linear probe (full pool),default 0.50,0.5,0.388,0.657,0.652,0.794
+linear probe (full pool),tuned on validation,0.533,0.317,0.643,0.609,0.794

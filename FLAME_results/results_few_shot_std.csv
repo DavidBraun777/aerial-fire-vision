@@ -1,0 +1,15 @@
+method,setup,accuracy,precision,recall,f1,auc
+few-shot (snowy No_Fire),k=1,0.062,0.304,0.113,0.158,0.202
+few-shot (snowy No_Fire),k=2,0.054,0.089,0.221,0.094,0.109
+few-shot (snowy No_Fire),k=5,0.139,0.1,0.401,0.287,0.121
+few-shot (snowy No_Fire),k=10,0.079,0.067,0.142,0.116,0.091
+few-shot (snowy No_Fire),k=25,0.117,0.052,0.231,0.189,0.032
+few-shot (snowy No_Fire),k=50,0.035,0.016,0.067,0.056,0.019
+few-shot (snowy No_Fire),k=100,0.018,0.007,0.039,0.03,0.011
+few-shot (lake No_Fire),k=1,0.082,0.083,0.304,0.18,0.176
+few-shot (lake No_Fire),k=2,0.021,0.021,0.044,0.004,0.083
+few-shot (lake No_Fire),k=5,0.018,0.016,0.038,0.008,0.052
+few-shot (lake No_Fire),k=10,0.015,0.01,0.002,0.007,0.042
+few-shot (lake No_Fire),k=25,0.01,0.007,0.006,0.004,0.036
+few-shot (lake No_Fire),k=50,0.001,0.001,0.0,0.0,0.021
+few-shot (lake No_Fire),k=100,0.001,0.001,0.0,0.001,0.012
