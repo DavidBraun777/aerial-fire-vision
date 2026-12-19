@@ -1,0 +1,7 @@
+method,setup,accuracy,f1,auc
+zero-shot,flames_only,0.669,0.702,0.738
+zero-shot,snow_burning,0.684,0.756,0.704
+zero-shot,simple,0.673,0.749,0.684
+zero-shot,wildfire,0.554,0.502,0.672
+zero-shot,aerial_smoke,0.486,0.321,0.659
+baseline,always predict Fire,0.596,0.747,0.5

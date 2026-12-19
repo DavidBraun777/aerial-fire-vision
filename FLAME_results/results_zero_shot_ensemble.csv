@@ -1,0 +1,6 @@
+method,setup,accuracy,f1,auc
+zero-shot,pair 1 only,0.669,0.702,0.738
+zero-shot,pair 2 only,0.668,0.732,0.69
+zero-shot,pair 3 only,0.628,0.75,0.707
+zero-shot,pair 4 only,0.526,0.34,0.888
+zero-shot,ensemble (4 + 4 prompts),0.694,0.736,0.756
